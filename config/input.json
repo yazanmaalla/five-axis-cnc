@@ -1,5 +1,5 @@
 {
- "coordinates_in_U": {
+ "tool_in_U": {
 
     "linear" : {
             "x" :  100,
@@ -14,7 +14,7 @@
  },
 
 
-  "M_to_U": {
+  "user_frame": {
 
     "linear" : {
             "x" :  100,

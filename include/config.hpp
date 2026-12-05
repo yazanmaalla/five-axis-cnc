@@ -6,8 +6,6 @@
 
 #include "kinematics.hpp"
 
-namespace ik {
-
 struct Input
 {
     double tool_length{};
@@ -22,5 +20,3 @@ Calibration loadCalibration(const std::string& path);
 
 Input loadInput(const std::string& path);
 
-
-}

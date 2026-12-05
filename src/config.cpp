@@ -2,45 +2,59 @@
 
 #include <fstream>
 #include <stdexcept>
-
 #include <nlohmann/json.hpp>
 
+// loading the config values from json files
 
-namespace ik {
-namespace {
+namespace
+{
 
-using json = nlohmann::json;
+    using json = nlohmann::json;
 
-json readJson(const std::string& path) {
-  std::ifstream file(path);
-  if (!file) throw std::runtime_error("cannot open " + path);
-  json j;
-  file >> j;
-  return j;
+    json readJson(const std::string &path)
+    {
+        std::ifstream file(path);
+        if (!file)
+            throw std::runtime_error("cannot open " + path);
+        json j;
+        file >> j;
+        return j;
+    }
+
+    double number(const json &j, const char *key) { return j.at(key).get<double>(); }
+
+    Vec3 vec3(const json &j) { return {number(j, "x"), number(j, "y"), number(j, "z")}; }
+
 }
 
-double number(const json& j, const char* key) { return j.at(key).get<double>(); }
+Calibration loadCalibration(const std::string &path)
+{
+    // load offset of pivots 
+    const json j = readJson(path);
+    const json &pivot = j.at("pivot_offset");
+    const Vec3 c = vec3(pivot.at("c"));
+    const Vec3 a = vec3(pivot.at("a"));
+    // if (c.z != 0.0 || a.x != 0.0)
+    //     throw std::runtime_error("pivot_offset c.z and a.x must be 0");
 
-Vec3 vec3(const json& j) { return {number(j, "x"), number(j, "y"), number(j, "z")}; }
-
-}  // namespace
-
-Calibration loadCalibration(const std::string& path) {
-  const json j = readJson(path);
-  return {number(j, "OFF_X_C"), number(j, "OFF_Y_C"), number(j, "OFF_Y_A"), number(j, "OFF_Z_A")};
+    return {c.x, c.y, c.z, a.x, a.y, a.z};
 }
 
-Input loadInput(const std::string& path) {
-  const json j = readJson(path);
-  const json& frame = j.at("user_frame");
-  const json& tip = j.at("tool_tip");
+Input loadInput(const std::string &path)
+{
+    const json j = readJson(path);
+    // target tool pose
+    const json &tool = j.at("tool_in_U");
+    const json &frame = j.at("user_frame");
+    const json &angles = tool.at("angular");
 
-  Input in;
-  in.tool_length = number(j, "tool_length");
-  in.frame = {vec3(frame.at("offset")), vec3(frame.at("rotation_deg"))};
-  in.tool_tip = {vec3(tip), number(tip, "a"), number(tip, "c")};
-  return in;
+    Input in;
+
+    in.tool_length = number(j, "tool_length");
+    // user frame wrt machine frame
+    in.frame = {vec3(frame.at("linear")), vec3(frame.at("angular"))};
+
+    // target tool pose (position and angles of a,c)
+    in.tool_tip = {vec3(tool.at("linear")), number(angles, "a"), number(angles, "c")};
+    return in;
 }
-
-}  
-

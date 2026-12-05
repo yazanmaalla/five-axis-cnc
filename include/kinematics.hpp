@@ -1,41 +1,45 @@
 #pragma once
 
 
-namespace ik {
 
-constexpr double kMaxToolLength = 300.0;  // mm
-
+const double kMaxToolLength = 300.0;
 
 struct Vec3
 {
     double x{}, y{}, z{};
 };
 
-struct Calibration{
-double off_x_c{}, off_y_c{}, off_z_c{};  
-  double off_x_a{}, off_y_a{}, off_z_a{}; 
+struct Calibration //  pivot offset
+{
+    double off_x_c{}, off_y_c{}, off_z_c{};
+    double off_x_a{}, off_y_a{}, off_z_a{};
 };
 
-struct UserFrame {
-  Vec3 offset;
-  Vec3 rotation_deg;
+struct UserFrame // user frame wrt machine frame
+{
+    Vec3 offset;
+    Vec3 rotation_deg;
 };
 
-struct ToolPose {
-  Vec3 position;
-  double a_deg{}, c_deg{};
+struct ToolPose // given target
+{
+    Vec3 position;
+    double a_deg{}, c_deg{};
 };
 
-struct Joints {
-  double x{}, y{}, z{}; 
-  double a_deg{}, c_deg{};
+struct Joints // needed joints output values
+{
+    double x{}, y{}, z{};
+    double a_deg{}, c_deg{};
 };
 
+// solve the Inverse kinematics to get the joints values
+Joints inverse(const ToolPose &target, const UserFrame &frame, const Calibration &cal, double tool_length);
 
 
+Vec3 toolAxis(double a_deg, double c_deg);
 
-Joints inverse(const ToolPose& target, const UserFrame& frame, const Calibration& cal, double tool_length);
+Vec3 rotateUserToMachine(const Vec3 &v, const Vec3 &rotation_deg);
 
-
-}
-
+// forward kinematics, return the tcp in machine frame
+ToolPose forward(const Joints &joints, const Calibration &cal, double tool_length);
