@@ -2,7 +2,7 @@
 
 
 
-const double kMaxToolLength = 300.0;
+const double MaxToolLength = 300.0;
 
 struct Vec3
 {
@@ -21,7 +21,7 @@ struct UserFrame // user frame wrt machine frame
     Vec3 rotation_deg;
 };
 
-struct ToolPose // given target
+struct ToolPose // given TCP target
 {
     Vec3 position;
     double a_deg{}, c_deg{};
@@ -36,9 +36,10 @@ struct Joints // needed joints output values
 // solve the Inverse kinematics to get the joints values
 Joints inverse(const ToolPose &target, const UserFrame &frame, const Calibration &cal, double tool_length);
 
-
+// unit direction from pivot_a to TCP
 Vec3 toolAxis(double a_deg, double c_deg);
 
+Vec3 userToMachine(const Vec3& point, const UserFrame& frame);
 Vec3 rotateUserToMachine(const Vec3 &v, const Vec3 &rotation_deg);
 
 // forward kinematics, return the tcp in machine frame

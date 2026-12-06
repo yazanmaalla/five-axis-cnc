@@ -1,6 +1,6 @@
 #pragma once
 
-#include <array>
+
 #include <string>
 
 
@@ -11,7 +11,6 @@ struct Input
     double tool_length{};
     UserFrame frame;
     ToolPose tool_tip;
-    /* data */
 };
 
 
