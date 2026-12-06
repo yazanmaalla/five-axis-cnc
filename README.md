@@ -30,17 +30,14 @@ Output: X, Y, Z in mm; A, C in degrees.
 
 The following assumptions were adopted to solve the inverse kinematics problem based on the provided machine description and calibration parameters:
 
-<!-- ### 1. Machine configuration -->
-<!-- - The machine has three Cartesian linear axes (X, Y, Z) and two rotary axes (A, C).
-- Both rotary axes are located in the milling head. -->
 - The C-axis carries the A-axis, C rotates around the Z-axis, while A rotates around the local X-axis of the C assembly.
 - The workpiece remains stationary relative to the machine base.
 - The user frame rotations are applied around the fixed machine frame axes in the order X, Y, Z.
 - The supplied A and C angles are the rotation angle, so they are the direct motor commands, otherwise we need to apply the machine-to-user frame rotaion. 
 - The unspecified offsets OFF_Z_C and OFF_X_A are assumed to be zero.
-<!-- - The C-axis pivot offset is fixed relative to the XYZ reference frame.
-- The A-axis pivot offset rotates with C but is unaffected by A. -->
-- The tool length is assumed to represent the distance from the A-axis pivot to the tool tip, without any additional offset between the A-axis pivot and the spindle.
+- A fixed translational offset between the A-axis pivot and the tool mounting point is included in the model and expressed in the local A-axis coordinate frame, This offset is initially set to zero because no calibration measurements are provided.
+
+
 - Mechanical joint limits and collision constraints are not considered (no provided specs)
 - At zero rotary angles, the tool points along negative Z.
 - Given that the A-axis as hanging off the C-axis, and assuming that the positive Z-axis points upwards, the supplied positive value of OFF_Z_A is interpreted as the magnitude of a downward displacement. Therefore, it is represented as a negative Z offset in the kinematic model.
@@ -131,7 +128,10 @@ where M is the machine frame, J is the XYZ reference point, and C and A are the 
    ```text
    dC = (OFF_X_C, OFF_Y_C, 0)
    dA = (0, OFF_Y_A, OFF_Z_A)
-   g  = dC + Rz(Cm)*dA + L*k
+   dMount = (OFF_X_MOUNT, OFF_Y_MOUNT, OFF_Z_MOUNT)
+   dTool  = (0, 0, -L)
+   g = dC + Rz(C)*dA + Rz(C)*Rx(A)*(dMount + dTool)
+
    ```
 `L` is the tool length.
 5. Solve the linear inverse kinematics: `qXYZ = pM - g`.
