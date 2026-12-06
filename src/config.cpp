@@ -56,10 +56,10 @@ Calibration loadCalibration(const std::string &path)
 
     const Vec3 c = vec3(pivot.at("c"));
     const Vec3 a = vec3(pivot.at("a"));
-    // if (c.z != 0.0 || a.x != 0.0)
-    //     throw std::runtime_error("pivot_offset c.z and a.x must be 0");
+    const Vec3 mount= vec3(pivot.at("mount"));
+   
 
-    return {c.x, c.y, c.z, a.x, a.y, a.z};
+    return {c.x, c.y, c.z, a.x, a.y, a.z, mount.x, mount.y, mount.z};
 }
 
 Input loadInput(const std::string &path)
