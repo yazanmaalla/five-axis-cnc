@@ -36,7 +36,7 @@ The following assumptions were adopted to solve the inverse kinematics problem b
 - The C-axis carries the A-axis, C rotates around the Z-axis, while A rotates around the local X-axis of the C assembly.
 - The workpiece remains stationary relative to the machine base.
 - The user frame rotations are applied around the fixed machine frame axes in the order X, Y, Z.
-- The supplied A and C angles are the rotation angle in the machine, so they are the direct motor commands, otherwise we need to apply the machine-to-user frame rotaion. 
+- The supplied A and C angles are the rotation angle, so they are the direct motor commands, otherwise we need to apply the machine-to-user frame rotaion. 
 - The unspecified offsets OFF_Z_C and OFF_X_A are assumed to be zero.
 <!-- - The C-axis pivot offset is fixed relative to the XYZ reference frame.
 - The A-axis pivot offset rotates with C but is unaffected by A. -->
