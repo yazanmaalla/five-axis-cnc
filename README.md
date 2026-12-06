@@ -50,7 +50,15 @@ Requirements: a C++17 compiler, CMake, and nlohmann/json.
 
 ### On Ubuntu:
 
-Install the dependencies:
+
+#### Clone the repository
+
+```bash
+git clone https://github.com/yazanmaalla/five-axis-cnc.git
+cd five-axis-cnc
+```
+
+#### Install the dependencies:
 
 ```bash
 sudo apt update
@@ -63,7 +71,7 @@ or manually::
 sudo apt update
 sudo apt install build-essential cmake nlohmann-json3-dev
 ```
-
+#### Build and run
 From the project root :
 reads the configuration files in `/config/`:
 
@@ -87,6 +95,15 @@ Install the JSON library using vcpkg:
 ```powershell
 vcpkg install nlohmann-json:x64-windows
 ```
+
+Clone the repository:
+
+```powershell
+git clone https://github.com/yazanmaalla/five-axis-cnc.git
+cd five-axis-cnc
+```
+
+
 
 Build and run from the project root using PowerShell
 (replace `C:/vcpkg` with your vcpkg installation path):
