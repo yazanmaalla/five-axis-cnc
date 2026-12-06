@@ -49,14 +49,18 @@ The following assumptions were adopted to solve the inverse kinematics problem b
 
 ## 3. Build and Run
 
-Requirements: a C++17 compiler, CMake, and nlohmann/json. On Debian/Ubuntu:
+Requirements: a C++17 compiler, CMake, and nlohmann/json.
+
+### On Ubuntu:
+
+Install the dependencies:
 
 ```bash
 sudo apt update
 sudo apt install -y $(<requirements.txt)
 ```
 
-or:
+or manually::
 
 ```bash
 sudo apt update
@@ -64,7 +68,7 @@ sudo apt install build-essential cmake nlohmann-json3-dev
 ```
 
 From the project root :
-reads the configuration files in /config/:
+reads the configuration files in `/config/`:
 
 ```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
@@ -76,6 +80,36 @@ To use different configurations:
 ```bash
 ./build/main path/to/input.json path/to/calibration.json
 ```
+
+
+### Windows
+
+
+Install the JSON library using vcpkg:
+
+```powershell
+vcpkg install nlohmann-json:x64-windows
+```
+
+Build and run from the project root using PowerShell
+(replace `C:/vcpkg` with your vcpkg installation path):
+
+```powershell
+cmake -S . -B build -A x64 -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake
+cmake --build build --config Release
+.\build\Release\main.exe
+```
+
+To use different configuration files:
+
+```powershell
+.\build\Release\main.exe path/to/input.json path/to/calibration.json
+```
+
+
+
+
+
 
 
 
